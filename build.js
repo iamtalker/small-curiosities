@@ -1,4 +1,4 @@
-// 작품 목록으로 index.html과 sitemap을 만든다. node build.js
+// 작품 목록으로 index.html을 만든다. node build.js
 const fs = require('fs'), path = require('path');
 const groups = [
   ['한글을 들여다보면', [
@@ -51,7 +51,7 @@ const size = f => { const b = fs.readFileSync(f); const k = b.toString('latin1',
   return [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
 const n = groups.reduce((a, g) => a + g[1].length, 0), U = 'https://iamtalker.github.io/';
 const body = groups.map(([h, w]) => `<section>\n<h2>${h}</h2>\n<ul>\n${w.map(([id, t, d]) => { const [x, y] = size(path.join(__dirname, 'img', id + '.webp')); return `<li><a href="${U}${id}/"><span class="pic${x / y > 1.6 && !['muk-jji-ppa-reader', 'chosung-guess'].includes(id) ? (id === 'name-match-math' ? ' wide mid' : ' wide') : ''}"><img src="img/${id}.webp" width="${x}" height="${y}" alt="" loading="lazy"></span><b>${t}</b></a><p>${d}</p></li>`; }).join('\n')}\n</ul>\n</section>`).join('\n');
-const html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8').replace('<!--목록-->', () => body).replaceAll('{{수}}', n);
+const html = fs.readFileSync(path.join(__dirname, 'template.txt'), 'utf8').replace('<!--목록-->', () => body).replaceAll('{{수}}', n);
 fs.writeFileSync(path.join(__dirname, 'index.html'), html);
 module.exports = { groups, n };
 console.log(n + '가지');
